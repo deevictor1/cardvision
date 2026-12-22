@@ -1,0 +1,35 @@
+{
+  "card_detected": true,
+  "centring": {
+    "manual_review": false,
+    "borders_px": {
+      "left": 42,
+      "right": 37,
+      "top": 35,
+      "bottom": 44
+    },
+    "horizontal_centring": [
+      53.2,
+      46.8
+    ],
+    "vertical_centring": [
+      44.3,
+      55.7
+    ],
+    "inner_boundary": [
+      42,
+      35,
+      551,
+      801
+    ]
+  },
+  "candidate_anomalies": [
+    [
+      287,
+      686,
+      27,
+      27
+    ]
+  ],
+  "note": "Candidate anomalies are for human inspection, not verified defects."
+}
