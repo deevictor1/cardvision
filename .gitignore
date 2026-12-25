@@ -3,3 +3,4 @@ __pycache__/
 local_samples/
 frontend/node_modules/
 frontend/dist/
+frontend/*.tsbuildinfo
