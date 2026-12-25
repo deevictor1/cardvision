@@ -19,9 +19,12 @@ can support — not replace — expert human grading.
    If any side does not show a clear border ring and drop, the card is
    flagged for manual review instead of reporting a measurement.
 4. **Candidate anomaly highlighting** — a local-contrast residual highlights
-   regions much darker than their neighbourhood for human inspection.
-   These are *candidate* anomalies, not verified defects: lighting,
-   reflections, printing patterns and compression can cause false positives.
+   compact regions much darker than their neighbourhood for human inspection.
+   Aspect-ratio and extent filters reject long thin print features (divider
+   lines, text rows) and sparse stroke clusters, which are the main
+   false-positive source. These are *candidate* anomalies, not verified
+   defects: lighting, reflections, printing patterns and compression can
+   still cause false positives.
 5. **Report** — warped image, annotated image and a JSON report, with border
    widths in pixels and approximate millimetres (standard 63.5 x 88.9 mm card).
 6. **Streamlit interface** — upload a card photograph, view the original and
@@ -55,7 +58,7 @@ Example report (synthetic sample card):
     "vertical_centring": [43.2, 56.8],
     "confidence": 1.0
   },
-  "candidate_anomalies": [[287, 686, 27, 27]]
+  "candidate_anomalies": [[287, 687, 27, 26]]
 }
 ```
 
@@ -74,8 +77,13 @@ Example report (synthetic sample card):
   those photos (15/20 development, 51/80 holdout) and flags the rest for
   manual review; those measurements have not been validated against
   ground-truth border widths, and sleeve edges included in the warp can bias
-  them. Anomaly highlighting still produces many false positives on printed
-  design.
+  them. Anomaly highlighting averaged 16.1 candidate regions per card on
+  those 100 photos, mostly printed design; with the aspect-ratio, extent
+  and stronger contrast filters it averages 6.8 (median 6), and planted
+  dark spots injected into 50 of the warped photos were still found in
+  47/50 cases at two spot sizes. Remaining candidates are still often
+  printed symbols and artwork, so they remain prompts for human inspection,
+  not defect findings.
 
 ## Roadmap
 
