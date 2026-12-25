@@ -31,6 +31,10 @@ can support — not replace — expert human grading.
    perspective-corrected images, centring measurements with a Matplotlib
    border chart, highlighted candidate anomalies, and download the JSON
    report and annotated image.
+7. **React + TypeScript web app with a FastAPI backend** — the same pipeline
+   behind an HTTP API (`POST /analyse`), with a drag-and-drop front end,
+   centring table and chart, and human confirm/reject review of each
+   candidate anomaly, keeping human judgement central.
 
 ## Usage
 
@@ -38,6 +42,17 @@ can support — not replace — expert human grading.
 pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
+
+Or run the React + FastAPI web app (two terminals):
+
+```bash
+uvicorn api.main:app --reload --port 8000
+cd frontend && npm install && npm run dev
+```
+
+Then open http://localhost:5173. In production, set `VITE_API_BASE` to the
+deployed API origin and `CARDVISION_CORS_ORIGINS` on the API to the front
+end's origin.
 
 Or use the command-line version:
 
@@ -93,6 +108,6 @@ Example report (synthetic sample card):
 
 ## Tech
 
-Python, OpenCV, NumPy, Streamlit, Matplotlib. No machine learning in this
+Python, OpenCV, NumPy, Streamlit, Matplotlib, FastAPI, React, TypeScript. No machine learning in this
 version by design:
 traditional image processing first, ML where it earns its place.

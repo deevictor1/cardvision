@@ -2,3 +2,8 @@ opencv-python-headless
 numpy
 streamlit
 matplotlib
+
+fastapi
+uvicorn[standard]
+python-multipart
+httpx2
