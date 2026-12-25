@@ -6,8 +6,10 @@ can support — not replace — expert human grading.
 
 ## What it does
 
-1. **Card detection** — grayscale, Gaussian blur, Canny edges, contour
-   detection and polygon approximation locate the card in the photograph.
+1. **Card detection** — candidate quadrilaterals are gathered from two Canny
+   edge maps and Otsu threshold masks, then scored on perimeter edge support,
+   trading-card aspect ratio, size, corner angles and distance from the image
+   border. The best candidate must clear a minimum score.
 2. **Perspective correction** — a perspective transform produces a
    straightened, top-down card image (630 x 880).
 3. **Centring analysis** — the inner artwork boundary is detected, border
@@ -47,7 +49,15 @@ Example report (synthetic sample card):
 - Real trading cards vary in design; centring is only reported when the
   inner boundary is reliably detected, otherwise manual review is flagged.
 - Anomaly highlighting is not defect classification and not automated grading.
-- Tested so far on a synthetic sample; real card photographs are the next step.
+- On single-card phone photographs from the
+  Edobranchi/pokemon-card-phone-photos dataset (used locally, not included in
+  this repo), card detection improved from 11/20 to 20/20 visually correct
+  warps on the development set, and from 36/80 to 80/80 on the next 80 photos,
+  which were not used to design the detector. The dataset is still one owner,
+  one phone and few backgrounds, so this is not evidence of general
+  real-world robustness. Centring still returned manual review on the
+  development set, and anomaly highlighting produced many false positives on
+  printed design.
 
 ## Roadmap
 
