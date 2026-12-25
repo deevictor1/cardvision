@@ -2,25 +2,25 @@
 
 A prototype that analyses a photograph of a trading card using traditional
 computer vision. It is an independent project exploring how image processing
-can support — not replace — expert human grading.
+can support - not replace - expert human grading.
 
 ## What it does
 
-1. **Card detection** — candidate quadrilaterals are gathered from two Canny
+1. **Card detection** - candidate quadrilaterals are gathered from two Canny
    edge maps and Otsu threshold masks, then scored on perimeter edge support,
    trading-card aspect ratio, size, corner angles and distance from the image
    border. The best candidate must clear a minimum score.
-2. **Perspective correction** — a perspective transform produces a
+2. **Perspective correction** - a perspective transform produces a
    straightened, top-down card image (630 x 880).
-3. **Centring analysis** — the inner artwork boundary is detected, border
+3. **Centring analysis** - the inner artwork boundary is detected, border
    widths are measured, and horizontal/vertical centring ratios are
    calculated. If the inner boundary cannot be detected reliably, the card
    is flagged for manual review instead of reporting a measurement.
-4. **Candidate anomaly highlighting** — a local-contrast residual highlights
+4. **Candidate anomaly highlighting** - a local-contrast residual highlights
    regions much darker than their neighbourhood for human inspection.
    These are *candidate* anomalies, not verified defects: lighting,
    reflections, printing patterns and compression can cause false positives.
-5. **Report** — warped image, annotated image and a JSON report.
+5. **Report** - warped image, annotated image and a JSON report.
 
 ## Usage
 
